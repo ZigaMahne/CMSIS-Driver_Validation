@@ -29,6 +29,7 @@ DEFAULT_ARGS=(-c "")
 # Default: empty (all folders)
 #
 PACK_DIRS="
+  .knowledge
   Config
   Documentation
   Examples
