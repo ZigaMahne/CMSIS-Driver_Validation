@@ -1,0 +1,40 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/CMakeFiles/I2C_Server.Debug+STM32F429ZITx-executes"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/CMakeFiles/I2C_Server.Debug+STM32F429ZITx-executes.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-executes.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-build.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-configure.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-patch.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-update.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-download.rule"
+		},
+		{
+			"file" : "C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-mkdir.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"I2C_Server.Debug+STM32F429ZITx"
+		],
+		"name" : "I2C_Server.Debug+STM32F429ZITx-executes"
+	}
+}

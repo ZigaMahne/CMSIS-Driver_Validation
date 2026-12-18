@@ -17,6 +17,7 @@ Feel free to raise an [issue on GitHub](https://github.com/ARM-software/CMSIS-Dr
 The CMSIS-Driver Validation provides tests for the following CMSIS-Driver interfaces:
 
 Extensive tests with available test servers:
+  - **I2C** - Inter-Integrated Circuit driver.
   - **SPI** - Serial Peripheral Interface driver.
   - **USART** - Universal Synchronous and Asynchronous Receiver/Transmitter interface driver.
   - **WiFi** - Wireless Fidelity Interface module/shield driver.
@@ -24,7 +25,6 @@ Extensive tests with available test servers:
 Basic tests:
   - **CAN** - Controller Area Network interface driver.
   - **Ethernet** - Ethernet MAC and PHY peripheral interface driver.
-  - **I2C** - Inter-Integrated Circuit multi-master serial single-ended bus interface - driver.
   - **MCI** - Memory Card Interface driver for SD/MMC memory.
   - **USB Device** - Universal Serial Bus Device interface driver.
   - **USB Host** - Universal Serial Bus Host interface driver.

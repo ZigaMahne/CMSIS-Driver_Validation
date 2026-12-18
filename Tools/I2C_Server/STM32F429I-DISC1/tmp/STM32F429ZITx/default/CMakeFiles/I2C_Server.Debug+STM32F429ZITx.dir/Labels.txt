@@ -1,0 +1,16 @@
+# Target labels
+ I2C_Server.Debug+STM32F429ZITx
+# Source files and their labels
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/CMakeFiles/I2C_Server.Debug+STM32F429ZITx
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/CMakeFiles/I2C_Server.Debug+STM32F429ZITx.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/CMakeFiles/I2C_Server.Debug+STM32F429ZITx-complete.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-build.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-configure.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-database.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-download.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-executes.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-install.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-mkdir.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-patch.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-test.rule
+C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/I2C_Server.Debug+STM32F429ZITx/src/I2C_Server.Debug+STM32F429ZITx-stamp/I2C_Server.Debug+STM32F429ZITx-update.rule

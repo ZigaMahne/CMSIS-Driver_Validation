@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: c:\work\validation\I2C\dev\test\Tools\I2C_Server\STM32F429I-DISC1\out\I2C_Server\STM32F429ZITx\Debug
+
+---
+If:
+  PathMatch: .*\.(c|C|h)$
+CompileFlags:
+  Add:
+    - -include
+    - c:\work\validation\I2C\dev\test\Tools\I2C_Server\STM32F429I-DISC1\out\I2C_Server\STM32F429ZITx\Debug\compile_macros_c.h

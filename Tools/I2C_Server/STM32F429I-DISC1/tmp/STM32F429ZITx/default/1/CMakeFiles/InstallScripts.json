@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/1/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

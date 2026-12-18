@@ -1,0 +1,48 @@
+cmsis-tools-environment:
+    version: 1.1.0
+    generated-by: arm.cmsis-csolution version 1.74.0
+    solution: ../I2C_Server.csolution.yml
+    environment:
+        path:
+            - c:/Users/zigmah01/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-win32-x64/tools/pyocd
+            - c:/Users/zigmah01/.vscode/extensions/arm.cmsis-csolution-1.74.0-win32-x64/tools/cmsis-toolbox/bin
+            - c:/Users/zigmah01/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-win32-x64/tools/gdb/bin
+            - c:/Users/zigmah01/.vscode/extensions/arm.cmsis-sds-1.0.0-win32-x64/tools
+        variables:
+            AC6_TOOLCHAIN_6_24_0: C:/Program Files/ArmCompilerforEmbedded6.24/bin
+            CLANG_TOOLCHAIN_23_1_6: C:/tools/clang_llvm-23.1.6/bin
+            CMSIS_PACK_ROOT: C:/Keil_v5/ARM/PACK
+            GCC_TOOLCHAIN_15_3_2: C:/tools/arm-gnu-toolchain-15.3/bin
+    tools:
+        - name: pyOCD
+          version: v0.47.0
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.vscode-cmsis-debugger
+          directory: c:/Users/zigmah01/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-win32-x64/tools/pyocd
+          manual: https://pyocd.io/docs/
+        - name: CMSIS-Toolbox
+          version: 2.16.0-1-g6b2dc5e
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.cmsis-csolution
+          directory: c:/Users/zigmah01/.vscode/extensions/arm.cmsis-csolution-1.74.0-win32-x64/tools/cmsis-toolbox/bin
+          manual: https://open-cmsis-pack.github.io/cmsis-toolbox/
+        - name: Arm GNU GDB
+          version: 15.3.1
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.vscode-cmsis-debugger
+          directory: c:/Users/zigmah01/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-win32-x64/tools/gdb/bin
+          manual: https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain
+        - name: sdsio-server
+          version: build_sds-toolbox.yml@42727314217
+          origin: built-in
+          provider:
+              type: vscode-extension
+              id: arm.cmsis-sds
+          directory: c:/Users/zigmah01/.vscode/extensions/arm.cmsis-sds-1.0.0-win32-x64/tools
+          manual: https://arm-software.github.io/SDS-Framework/main/utilities.html#sdsio-server

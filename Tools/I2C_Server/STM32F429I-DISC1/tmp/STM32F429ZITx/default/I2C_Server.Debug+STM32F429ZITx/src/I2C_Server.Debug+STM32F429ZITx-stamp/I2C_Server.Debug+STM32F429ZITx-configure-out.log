@@ -1,0 +1,11 @@
+-- The C compiler identification is ARMClang 6.24.0
+-- The ASM compiler identification is ARMClang
+-- Found assembler: C:/Program Files/ArmCompilerforEmbedded6.24/bin/armclang.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/ArmCompilerforEmbedded6.24/bin/armclang.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (4.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/work/validation/I2C/dev/test/Tools/I2C_Server/STM32F429I-DISC1/tmp/STM32F429ZITx/default/1

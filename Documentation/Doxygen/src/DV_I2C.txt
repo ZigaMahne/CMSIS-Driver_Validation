@@ -1,18 +1,243 @@
-/*=======0=========1=========2=========3=========4=========5=========6=========7=========8=========9=========0=========1====*/
 /**
 \defgroup i2c_config Configuration
-\ingroup  dv_i2c
+\ingroup dv_i2c
 
-The I2C driver validation settings are available in the <b>DV_I2C_Config.h</b> configuration file.
-
-\image html dv_i2c_config_h.png "DV_I2C_Config.h configuration file in Configuration Wizard view mode"
+Select the I2C driver instance and test cases in \b DV_I2C_Config.h.
+Use **Open Preview** in the CMSIS Configuration Wizard to edit the settings.
 
 \section i2c_config_detail Configuration settings
 
-<b>Driver_I2C#</b> selects the driver instance that will be tested.<br>
-For example if we want to test <c>Driver_I2C2</c> then this setting would be set to <c>2</c>.
+| Setting | Default | Description |
+|---------|---------|-------------|
+| DRV_I2C | 1 | CMSIS I2C driver instance under test. |
+| I2C_SERVER_EN | 0 | Set to 1 for communication tests. Both examples enable these tests. |
+| I2C_SERVER_ADDRESS | 0x50 | Unshifted 7-bit address of the Server. |
+| I2C_DUT_ADDRESS | 0x30 | Unshifted 7-bit address of the DUT in Slave mode. |
+| I2C_UNUSED_ADDRESS | 0x43 | Address with no responding device for the optional NACK test. |
+| I2C_SERVER_FAST | 0 | Set to 0 for Standard, 1 for Fast or 2 for both data speeds. |
+| I2C_BUFFER_SIZE | 1024 | Largest basic test length in bytes. Minimum 32. |
+| I2C_TIMEOUT_MS | 1000 | Transfer timeout in milliseconds. |
+| I2C_SYNC_TIMEOUT_MS | 2000 | Synchronization timeout in milliseconds. Use the same value on both boards. |
 
-<b>Tests</b> section contains selections of tests to be executed.
-For details on tests performed by each test function please refer to \ref i2c_tests "I2C Tests".
+<b>GPIO settings for I2C Server tests</b>
 
+| Setting | Default | Description |
+|---------|---------|-------------|
+| I2C_GPIO_DRV | 0 | CMSIS GPIO driver instance. API-only tests do not require a GPIO driver. |
+| I2C_DUT_READY_PIN | ARDUINO_UNO_D4 | DUT output connected to the Server's DUT_READY input. |
+| I2C_SERVER_SYNC_PIN | ARDUINO_UNO_D5 | DUT input connected to the Server's SERVER_SYNC output. |
+| I2C_SCL_PIN | BOARD_I2C_SCL | GPIO input that reads SCL without changing the I2C pin configuration. |
+| I2C_SDA_PIN | BOARD_I2C_SDA | GPIO input that reads SDA without changing the I2C pin configuration. |
+*/
+
+/**
+\defgroup i2c_server I2C Server
+\ingroup dv_i2c
+
+The I2C Server runs on a second board and communicates with the device under test (DUT)
+during \ref dv_i2c "I2C validation".
+
+\section i2c_server_features Features
+
+- Report Server capabilities and I2C addresses
+- Exchange data in Master and Slave modes
+- Generate and verify test data
+- Provide transfer results and received data
+- Support repeated START and bus recovery tests
+
+\section i2c_server_oper Operation
+
+The Server waits for commands as a Slave. The DUT writes a command and reads the response
+in separate 100 kHz transactions. Each transaction ends with STOP.
+
+The DUT can request a single data transfer or a bus clear operation.
+When the DUT acts as Slave, the Server becomes Master for one transfer, then returns to Slave mode.
+Both \ref i2c_sync "synchronization signals" must return low before the next request.
+
+\image html i2c_server_sync.png "Synchronization for each Master role" width=760
+
+\section i2c_server_config Configuration
+
+Configure the Server in \b I2C_Server_Config.h. Use **Open Preview** in the CMSIS
+Configuration Wizard to edit the settings.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| I2C_SERVER_DRV_NUM | CMSIS_DRIVER_I2C | CMSIS I2C driver instance. The example board selects instance 3. |
+| I2C_SERVER_ADDRESS | 0x50 | Unshifted 7-bit address of the Server in Slave mode. The DUT uses this address for all commands and responses. |
+| I2C_DUT_ADDRESS | 0x30 | Unshifted 7-bit address of the DUT in Slave mode. The Server uses this address for the data transfer. |
+| I2C_SYNC_TIMEOUT_MS | 2000 | Maximum time in milliseconds to wait for a synchronization step. |
+| I2C_TIMEOUT_MS | 1000 | Maximum time in milliseconds for a transfer started by the Server as Master. |
+| I2C_SERVER_HOLD_MS | 100 | Maximum time in milliseconds to hold SDA low during bus recovery. The Server releases SDA after three SCL pulses or when the timeout expires. |
+| I2C_SERVER_ERROR_LED | 1 | Set to 1 to indicate Server faults on the red LED, or 0 to disable the indication. |
+
+Choose two different addresses from 0x08 to 0x77. Match both addresses and
+\b I2C_SYNC_TIMEOUT_MS in \b DV_I2C_Config.h. The SDA hold timeout must be
+shorter than the transfer timeout, which must be shorter than the synchronization timeout.
+
+\section i2c_server_commands Commands
+
+| Command | Description |
+|---------|-------------|
+| <tt><b>GET INFO</b></tt> | Read Server capabilities and addresses. |
+| <tt><b>PREP</b> id op speed len seed</tt> | Prepare one data transfer or bus clear operation. |
+| <tt><b>GET RESULT</b> id</tt> | Read the saved result for this transfer. |
+| <tt><b>GET RX</b> id offset count</tt> | Read bytes received by the Server during <tt>MT</tt> or <tt>ST</tt>. |
+| <tt><b>RESET</b></tt> | Discard the saved result. |
+
+<b>Command parameters</b>
+
+| Parameter | Description |
+|-----------|-------------|
+| <tt>id</tt> | Nonzero transfer ID, 8 hexadecimal digits. |
+| <tt>op</tt> | DUT operation.<br><tt>MT</tt> = Master Transmit, <tt>MR</tt> = Master Receive<br><tt>ST</tt> = Slave Transmit, <tt>SR</tt> = Slave Receive<br><tt>RS</tt> = repeated START, <tt>BC</tt> = bus recovery |
+| <tt>speed</tt> | <tt>S</tt> = Standard (100 kHz), <tt>F</tt> = Fast (400 kHz). |
+| <tt>len</tt> | Transfer length in bytes, 4 decimal digits (1 to 1024). |
+| <tt>seed</tt> | Data pattern seed, 2 hexadecimal digits. |
+| <tt>offset</tt> | Zero-based byte offset in the receive buffer, 4 decimal digits. |
+| <tt>count</tt> | Number of bytes to read, 2 decimal digits (1 to 16). |
+
+Use leading zeros to fill each numeric field and uppercase letters for hexadecimal digits.
+
+<b>Command examples</b>
+
+| Command example | Description |
+|-----------------|-------------|
+| <tt>DV2 GET INFO</tt> | Read the addresses, supported roles, speeds and buffer size. |
+| <tt>DV2 PREP 0000002A MT S 0004 84</tt> | Prepare the Server to receive four bytes from the DUT at Standard speed. |
+| <tt>DV2 PREP 0000002B SR S 0004 85</tt> | Prepare the Server to send four bytes to the DUT at Standard speed. |
+| <tt>DV2 GET RESULT 0000002A</tt> | Read the saved return code, events, byte count, status, completion count and data CRC for transfer 2A. |
+| <tt>DV2 GET RX 0000002A 0000 04</tt> | Read back the four bytes received by the Server in transfer 2A, starting at offset zero. |
+| <tt>DV2 RESET</tt> | Discard the saved result in command mode. |
+
+Each command or response contains 30 bytes followed by a little-endian CRC-16/CCITT-FALSE.
+Responses use binary fields defined in [I2C_Server_Protocol.h](../../Tools/I2C_Server/STM32F429I-DISC1/Include/I2C_Server_Protocol.h).
+
+The DUT is always Master for commands and responses. The examples below show how
+the roles change for the data transfer. Solid arrows show I2C traffic and dashed
+arrows show synchronization signals. The bus traces illustrate the expected
+signals at 100 kHz. The gaps between transactions are schematic.
+
+\subsection i2c_server_dut_master DUT operating as Master
+
+For <b>Master Transmit (MT)</b>, the Server prepares its receive buffer and raises
+<b>SERVER_SYNC</b>. The DUT then writes four bytes to the Server at 0x50.
+For <b>Master Receive (MR)</b>, the DUT reads from the same address.
+
+\image html i2c_server_dut_master.png "Master Transmit command sequence" width=100%
+
+\image html i2c_bus_master_transmit.png "Example bus trace for Master transfer validation. The green frame marks the write to the Server." width=100%
+
+\subsection i2c_server_dut_slave DUT operating as Slave
+
+For <b>Slave Receive (SR)</b>, the DUT prepares its receive buffer before raising
+<b>DUT_READY</b>. The Server becomes Master and writes four bytes to the DUT at 0x30.
+It returns to Slave mode at 0x50 before raising <b>SERVER_SYNC</b>.
+For <b>Slave Transmit (ST)</b>, the Server reads from the DUT instead.
+
+\image html i2c_server_dut_slave.png "Slave Receive command sequence" width=100%
+
+\image html i2c_bus_slave_receive.png "Example bus trace for Slave transfer validation. The green frame marks the write to the DUT." width=100%
+
+\section i2c_server_wiring Running on STM32F429I-DISC1 board
+
+Use the [Arm CMSIS Solution](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-csolution)
+extension in VS Code to create a solution from the **I2C Server example**.
+
+1. In the **CMSIS** view, click **Create a New Solution**.
+   \image html server_new_sol_create.png
+2. Select **STM32F429I-DISC1** as the **Target Board**.
+3. Under **Templates, Reference Applications, and Examples**, select **I2C Server**
+   with the description **I2C Master and Slave validation Server for STM32F429I-DISC1**.
+   \image html i2c_server_new_sol_disc1_example.png "Select the STM32F429I-DISC1 example" width=680
+4. Choose the **Solution Base Folder** and click **Create**.
+   \image html i2c_server_new_sol_disc1_create.png "Create the I2C Server solution" width=680
+5. With both boards powered off, connect the pins below to the matching DUT signals.
+6. Build and flash the **I2C Server** on the STM32F429I-DISC1. Start the Server and wait
+   for the green LED **LD3** before running the DUT tests.
+
+<b>I2C3 and synchronization pins on STM32F429I-DISC1</b>
+
+| Signal | Server pin | Connector | Function |
+|--------|------------|-----------|----------|
+| SCL | PA8 | P1 pin 53 | I2C3 clock |
+| SDA | PC9 | P1 pin 54 | I2C3 data |
+| DUT_READY | PC11 | P1 pin 44 | Input from the DUT |
+| SERVER_SYNC | PC12 | P1 pin 43 | Output to the DUT |
+| GND | GND | P1 pin 63 | Common ground |
+
+\note Connect the grounds of both boards. Power each board through its own ST-LINK USB port.
+Check the pull-ups shown in the \ref i2c_sync "wiring diagram".
+
+See the <a href="../../Tools/I2C_Server/STM32F429I-DISC1/README.md">I2C Server README</a> and the DUT wiring table for
+<a href="../../Examples/I2C/B-U585I-IOT02A/README.md">B-U585I-IOT02A</a>.
+
+\section i2c_server_template Running on specific hardware
+
+Use the <a href="../../Tools/I2C_Server/Template/README.md">I2C Server template</a> to run the Server on another board.
+The illustrations show a **NUCLEO-H563ZI** configured as the Server.
+
+1. In the [Arm CMSIS Solution](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-csolution)
+   extension, click **Create a New Solution**.
+   \image html server_new_sol_create.png
+2. Select your **Target Board**.
+3. Under **Templates, Reference Applications, and Examples**, select **I2C Server**
+   with the description **CMSIS-Driver Validation I2C Server application**.
+   \image html i2c_server_new_sol_template.png "Select the I2C Server template" width=680
+4. Choose the **Solution Base Folder** and click **Create**.
+   \image html i2c_server_new_sol_create.png "Create the solution for the selected board" width=680
+5. Select a **Board Layer** that provides I2C, GPIO, virtual I/O and standard output. Click **OK**.
+   \image html server_new_sol_layer.png
+6. In **I2C_Server_Config.h**, check the I2C and GPIO driver instances, SCL, SDA and the two
+   synchronization pins. Match both addresses and the synchronization timeout to the DUT.
+7. Connect the boards as shown in the \ref i2c_sync "wiring diagram". Build, flash and start
+   the Server before running the DUT tests.
+
+\note The I2C driver must support Master and Slave transfers.
+
+\section i2c_server_troubleshooting Troubleshooting
+
+| Symptom | What to check |
+|---------|---------------|
+| No Server response | Check the I2C instance, both addresses, SCL, SDA and common ground. Start the Server before the DUT. |
+| Synchronization timeout | Check DUT_READY and SERVER_SYNC for swapped pins. Both signals must be low at idle. |
+| Intermittent transfer errors | Keep wires short and check the pull-ups on both SCL and SDA. |
+*/
+
+/**
+\defgroup i2c_tests Tests
+\ingroup dv_i2c
+
+The default configuration runs 10 standalone tests. Set <tt>I2C_SERVER_EN</tt> to <tt>1</tt> in
+\ref i2c_config "DV_I2C_Config.h" and connect the \ref i2c_server "I2C Server" to enable 13 additional tests.
+
+| Setup | Tests |
+|-------|-------|
+| **Standalone (10)** | \ref I2C_GetCapabilities, \ref I2C_GetVersion, \ref I2C_Initialization, \ref I2C_PowerControl <br> \ref I2C_SetBusSpeed, \ref I2C_SetOwnAddress, \ref I2C_BusClear, \ref I2C_AbortTransfer <br> \ref I2C_CheckInvalidInit, \ref I2C_CheckInvalidParameter |
+| **I2C Server required (13)** | \ref I2C_ServerIdentity, \ref I2C_ServerProtocol <br> \ref I2C_MasterWrite, \ref I2C_MasterRead, \ref I2C_SlaveTransmit, \ref I2C_SlaveReceive <br> \ref I2C_RepeatedStart, \ref I2C_RoleSwitch, \ref I2C_GetStatus, \ref I2C_MasterBusy <br> \ref I2C_AddressNack, \ref I2C_ActiveAbort, \ref I2C_BusRecovery |
+
+\ref I2C_GetStatus requires the Server because it checks the driver's status during active Master transfers.
+
+\section i2c_api_cases Driver management and controls
+
+The API tests check version, capabilities, initialization, power, bus speed, own address,
+bus clear, idle abort and invalid parameters.
+
+\section i2c_transfer_cases Transfers with the I2C Server
+
+| DUT test | DUT operation | Server operation |
+|----------|---------------|------------------|
+| \ref I2C_MasterWrite | MasterTransmit | SlaveReceive |
+| \ref I2C_MasterRead | MasterReceive | SlaveTransmit |
+| \ref I2C_SlaveTransmit | SlaveTransmit | MasterReceive |
+| \ref I2C_SlaveReceive | SlaveReceive | MasterTransmit |
+
+Each direction uses 1, 2, 3, 4, 32, 255, 256, 257 and 1024 bytes up to the configured limit.
+The tests check completion events, idle status, byte counts and a deterministic data pattern.
+The Server saves its results before the DUT reads them. A Slave count of -1 is checked again
+after disabling listening and before registering a new buffer.
+
+\ref I2C_RoleSwitch alternates roles in one session. \ref I2C_RepeatedStart uses one
+handshake for the combined write and read. \ref I2C_BusRecovery checks SDA release
+and subsequent communication. \ref I2C_ServerProtocol checks command validation and data readback.
 */

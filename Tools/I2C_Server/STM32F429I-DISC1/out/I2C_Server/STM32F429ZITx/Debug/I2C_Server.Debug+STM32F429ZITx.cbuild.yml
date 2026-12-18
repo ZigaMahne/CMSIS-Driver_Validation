@@ -1,0 +1,567 @@
+build:
+  generated-by: csolution version 2.16.1+p1-g25e5e3af
+  solution: ../../../../I2C_Server.csolution.yml
+  project: ../../../../I2C_Server.cproject.yml
+  context: I2C_Server.Debug+STM32F429ZITx
+  compiler: AC6
+  board: STMicroelectronics::STM32F429I-Discovery:Rev.B
+  board-pack: Keil::STM32F4xx_DFP@2.16.0
+  board-books:
+    - name: http://www.st.com/web/catalog/tools/FM116/SC959/SS1532/LN1199/PF259090
+      title: STM32F429I-Discovery Web Page
+      category: overview
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/DM00092920.pdf
+      title: Getting Started
+      category: setup
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/32F429IDISCOVERY_QSG.pdf
+      title: STM32F429I-Discovery Quick Start Guide
+      category: setup
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/STMicroelectronics_Blinky_Lab.pdf
+      title: "STM32F429I-Discovery: Blinky Lab"
+      category: setup
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/stm32f429i-disco_sch.zip
+      title: Schematics
+      category: schematic
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/DM00093903.pdf
+      title: User Manual
+      category: manual
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/stm32f429i-disco_gerber.zip
+      title: Gerber Files
+      category: other
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/stm32f429i-disco_bom.zip
+      title: Bill of Materials
+      category: other
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Boards/ST/STM32F429I-Discovery/Documentation/README.md
+      title: Guide
+      category: other
+  device: STMicroelectronics::STM32F429ZITx
+  device-pack: Keil::STM32F4xx_DFP@2.16.0
+  device-books:
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/DM00031020.pdf
+      title: STM32F40x/41x/42x/43x Reference Manual
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/DM00071990.pdf
+      title: STM32F427/429 Data Sheet
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/DM00068628.pdf
+      title: STM32F42x/43x Errata Sheet
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/dui0553a_cortex_m4_dgug.pdf
+      title: Cortex-M4 Generic User Guide
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/DM00105879.pdf
+      title: STM32F4xx HAL Drivers
+    - name: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Documentation/DM00104712.pdf
+      title: STM32CubeMX User Manual
+  dbgconf:
+    - file: ../../../../.cmsis/I2C_Server+STM32F429ZITx.dbgconf
+      version: 0.0.0
+  processor:
+    endian: little
+    fpu: sp
+    core: Cortex-M4
+  packs:
+    - pack: ARM::CMSIS-Driver_STM32@1.5.0
+      path: ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0
+    - pack: ARM::CMSIS-RTX@5.9.1
+      path: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1
+    - pack: ARM::CMSIS@6.4.0
+      path: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0
+    - pack: Keil::STM32F4xx_DFP@2.16.0
+      path: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0
+  optimize: debug
+  debug: on
+  misc:
+    ASM:
+      - -gdwarf-5
+      - -masm=auto
+    C:
+      - -gdwarf-5
+      - -std=gnu11
+      - -Wno-macro-redefined
+      - -Wno-pragma-pack
+      - -Wno-parentheses-equality
+      - -Wno-license-management
+    CPP:
+      - -gdwarf-5
+      - -Wno-macro-redefined
+      - -Wno-pragma-pack
+      - -Wno-parentheses-equality
+      - -Wno-license-management
+    Link:
+      - --entry=Reset_Handler
+      - --info=summarysizes
+      - --summary_stderr
+      - --diag_suppress=L6314W
+  define:
+    - CMSIS_target_header: \"STM32F429I-DISC1.h\"
+    - DEBUG: 1
+    - STM32F429xx
+    - _RTE_
+  define-asm:
+    - STM32F429xx
+    - _RTE_
+  add-path:
+    - ../../../..
+    - ../../../../Config
+    - ../../../../Include
+    - ../../../../Board/STM32F429I-DISC1
+    - ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx
+    - ../../../../RTE/CMSIS
+    - ../../../../RTE/_Debug_STM32F429ZITx
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0/Drivers
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Driver/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include
+    - ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+    - ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Inc
+  add-path-asm:
+    - ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx
+    - ../../../../RTE/CMSIS
+    - ../../../../RTE/_Debug_STM32F429ZITx
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0/Drivers
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Driver/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include
+    - ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+    - ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Inc
+  output-dirs:
+    intdir: ../../../../tmp
+    outdir: .
+    rtedir: ../../../../RTE
+  output:
+    - type: elf
+      file: I2C_Server.axf
+    - type: hex
+      file: I2C_Server.hex
+    - type: map
+      file: I2C_Server.axf.map
+    - type: comp-db
+      file: compile_commands.json
+    - type: comp-db
+      file: compile_macros_c.h
+    - type: comp-db
+      file: compile_macros_cxx.h
+  components:
+    - component: ARM::CMSIS:CORE@6.4.0
+      condition: ARMv6_7_8-M Device
+      from-pack: ARM::CMSIS@6.4.0
+      selected-by: CMSIS:CORE
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Include
+          category: include
+          version: 6.4.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Include/tz_context.h
+          category: header
+          version: 6.4.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Template/ARMv8-M/main_s.c
+          category: sourceC
+          attr: template
+          version: 1.1.1
+          select: Secure mode 'main' module for ARMv8-M
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Core/Template/ARMv8-M/tz_context.c
+          category: sourceC
+          attr: template
+          version: 1.1.1
+          select: RTOS Context Management (TrustZone for ARMv8-M)
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Documentation/html/Core/index.html
+          category: doc
+          version: 6.4.0
+    - component: ARM::CMSIS:OS Tick:SysTick@1.0.5
+      condition: OS Tick SysTick
+      from-pack: ARM::CMSIS@6.4.0
+      selected-by: CMSIS:OS Tick:SysTick
+      implements: CMSIS:OS Tick@1.0.1
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Source/os_systick.c
+          category: sourceC
+          version: 1.0.5
+    - component: ARM::CMSIS:RTOS2:Keil RTX5&Source@5.9.1
+      condition: RTX5
+      from-pack: ARM::CMSIS-RTX@5.9.1
+      selected-by: CMSIS:RTOS2:Keil RTX5&Source
+      implements: CMSIS:RTOS2@2.3.0
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Documentation/index.html
+          category: doc
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Include/rtx_os.h
+          category: header
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/RTX5.scvd
+          category: other
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/GCC/irq_armv7m.S
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_delay.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_evflags.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_evr.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_kernel.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_lib.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_memory.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_mempool.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_msgqueue.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_mutex.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_semaphore.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_system.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_thread.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Source/rtx_timer.c
+          category: source
+          version: 5.9.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/Events.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Events
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/MemPool.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Memory Pool
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/MsgQueue.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Message Queue
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/Mutex.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Mutex
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/Semaphore.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Semaphore
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/Thread.c
+          category: source
+          attr: template
+          version: 2.0.0
+          select: RTX Thread
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/Timer.c
+          category: source
+          attr: template
+          version: 2.0.1
+          select: RTX Timer
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/main.c
+          category: source
+          attr: template
+          version: 2.1.0
+          select: RTX 'main' function
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-RTX/5.9.1/Template/svc_user.c
+          category: source
+          attr: template
+          version: 1.0.0
+          select: RTX SVC User Table
+        - file: ../../../../RTE/CMSIS/RTX_Config.c
+          category: source
+          attr: config
+          version: 5.2.0
+        - file: ../../../../RTE/CMSIS/RTX_Config.h
+          category: header
+          attr: config
+          version: 5.6.1
+    - component: Keil::CMSIS Driver:I2C@3.1.0
+      condition: CMSIS Driver requirements
+      from-pack: ARM::CMSIS-Driver_STM32@1.5.0
+      selected-by: Keil::CMSIS Driver:I2C@3.1.0
+      implements: CMSIS Driver:I2C@2.4.0
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0/Documentation/html/i2c_stm32.html
+          category: doc
+          version: 3.1.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0/Drivers/I2C_STM32.c
+          category: source
+          version: 3.1.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-Driver_STM32/1.5.0/Drivers/I2C_STM32.h
+          category: header
+          version: 3.1.0
+    - component: Keil::Device:STM32Cube Framework:Classic@1.7.13
+      condition: STM32F4 Framework Classic
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube Framework:Classic
+      implements: Device:STM32Cube Framework@1.0.0
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/CubeMX/Documentation/classic.html
+          category: doc
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates/Inc/main.h
+          category: header
+          attr: template
+          version: 1.7.13
+          select: "'main' module for STM32Cube HAL"
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates/Inc/stm32f4xx_it.h
+          category: header
+          attr: template
+          version: 1.7.13
+          select: Exception Handlers and Peripheral IRQ
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates/Src/main.c
+          category: source
+          attr: template
+          version: 1.7.13
+          select: "'main' module for STM32Cube HAL"
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates/Src/stm32f4xx_hal_msp.c
+          category: source
+          attr: template
+          version: 1.7.13
+          select: MCU Specific HAL Initialization / De-Initialization
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates/Src/stm32f4xx_it.c
+          category: source
+          attr: template
+          version: 1.7.13
+          select: Exception Handlers and Peripheral IRQ
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates_LL/Inc/main.h
+          category: header
+          attr: template
+          version: 1.7.13
+          select: "'main' module for STM32Cube LL"
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Templates_LL/Src/main.c
+          category: source
+          attr: template
+          version: 1.7.13
+          select: "'main' module for STM32Cube LL"
+        - file: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/RTE_Device.h
+          category: header
+          attr: config
+          version: 2.4.5
+        - file: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/stm32f4xx_hal_conf.h
+          category: header
+          attr: config
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:Common@1.7.13
+      condition: STM32F4 HAL Common
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:Common
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Inc
+          category: include
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
+          category: header
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:Cortex@1.7.13
+      condition: STM32F4 HAL
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:Cortex
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:DMA@1.7.13
+      condition: STM32F4 HAL
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:DMA
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c
+          category: source
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma_ex.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:GPIO@1.7.13
+      condition: STM32F4 HAL
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:GPIO
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:I2C@1.7.13
+      condition: STM32F4 HAL DMA RCC
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:I2C
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c
+          category: source
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c_ex.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:PWR@1.7.13
+      condition: STM32F4 HAL
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:PWR
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c
+          category: source
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr_ex.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:STM32Cube HAL:RCC@1.7.13
+      condition: STM32F4 HAL GPIO
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:STM32Cube HAL:RCC
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c
+          category: source
+          version: 1.7.13
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c
+          category: source
+          version: 1.7.13
+    - component: Keil::Device:Startup@2.6.3
+      condition: STM32F4 CMSIS
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      selected-by: Device:Startup
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include
+          category: include
+          version: 2.6.3
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
+          category: header
+          version: 2.6.3
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Device/Source/ARM/STM32F42xxx_43xxx_OPT.s
+          category: source
+          attr: template
+          version: 2.6.3
+          select: Flash Option Bytes
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/Device/Source/ARM/STM32F4xx_OTP.s
+          category: source
+          attr: template
+          version: 2.6.3
+          select: Flash One-Time programmable Bytes
+        - file: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/startup_stm32f429xx.s
+          category: source
+          attr: config
+          version: 2.6.2
+        - file: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/system_stm32f4xx.c
+          category: source
+          attr: config
+          version: 2.6.3
+  apis:
+    - api: CMSIS Driver:I2C@2.4.0
+      from-pack: ARM::CMSIS@6.4.0
+      implemented-by: Keil::CMSIS Driver:I2C@3.1.0
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Documentation/html/Driver/group__i2c__interface__gr.html
+          category: doc
+          version: 2.4.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Driver/Include/Driver_I2C.h
+          category: header
+          version: 2.4.0
+    - api: CMSIS:OS Tick@1.0.1
+      from-pack: ARM::CMSIS@6.4.0
+      implemented-by: ARM::CMSIS:OS Tick:SysTick@1.0.5
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include/os_tick.h
+          category: header
+          version: 1.0.1
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Documentation/html/RTOS2/group__CMSIS__RTOS__TickAPI.html
+          category: doc
+          version: 1.0.1
+    - api: CMSIS:RTOS2@2.3.0
+      from-pack: ARM::CMSIS@6.4.0
+      implemented-by: ARM::CMSIS:RTOS2:Keil RTX5&Source@5.9.1
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/Documentation/html/RTOS2/group__CMSIS__RTOS.html
+          category: doc
+          version: 2.3.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS/6.4.0/CMSIS/RTOS2/Include/cmsis_os2.h
+          category: header
+          version: 2.3.0
+    - api: Device:STM32Cube Framework@1.0.0
+      from-pack: Keil::STM32F4xx_DFP@2.16.0
+      implemented-by: Keil::Device:STM32Cube Framework:Classic@1.7.13
+      files:
+        - file: ${CMSIS_PACK_ROOT}/Keil/STM32F4xx_DFP/2.16.0/MDK/CubeMX/Documentation/index.html
+          category: doc
+          version: 1.0.0
+  linker:
+    script: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/ac6_linker_script.sct.src
+    regions: ../../../../Board/STM32F429I-DISC1/RTE/Device/STM32F429ZITx/regions_STM32F429I-Discovery.h
+  groups:
+    - group: Documentation
+      files:
+        - file: ../../../../README.md
+          category: doc
+    - group: Source Files
+      files:
+        - file: ../../../../app_main.c
+          category: sourceC
+        - file: ../../../../app_main.h
+          category: header
+    - group: I2C Server Files
+      files:
+        - file: ../../../../Config/I2C_Server_Config.h
+          category: header
+        - file: ../../../../Config/I2C_Server_HW.c
+          category: sourceC
+        - file: ../../../../Include/I2C_Server.h
+          category: header
+        - file: ../../../../Include/I2C_Server_HW.h
+          category: header
+        - file: ../../../../Include/I2C_Server_Protocol.h
+          category: header
+        - file: ../../../../Source/I2C_Server.c
+          category: sourceC
+    - group: Board
+      files:
+        - file: ../../../../Board/STM32F429I-DISC1/main.c
+          category: sourceC
+        - file: ../../../../Board/STM32F429I-DISC1/Board_I2C.c
+          category: sourceC
+        - file: ../../../../Board/STM32F429I-DISC1/main.h
+          category: header
+        - file: ../../../../Board/STM32F429I-DISC1/STM32F429I-DISC1.h
+          category: header
+        - file: ../../../../Board/STM32F429I-DISC1/MX_Device.h
+          category: header
+  constructed-files:
+    - file: ../../../../RTE/_Debug_STM32F429ZITx/Pre_Include_Global.h
+      category: preIncludeGlobal
+    - file: ../../../../RTE/_Debug_STM32F429ZITx/RTE_Components.h
+      category: header
+  licenses:
+    - license: <unknown>
+      packs:
+        - pack: Keil::STM32F4xx_DFP@2.16.0
+      components:
+        - component: Device:STM32Cube Framework(API)
+        - component: Keil::Device:STM32Cube Framework:Classic@1.7.13
+        - component: Keil::Device:STM32Cube HAL:Common@1.7.13
+        - component: Keil::Device:STM32Cube HAL:Cortex@1.7.13
+        - component: Keil::Device:STM32Cube HAL:DMA@1.7.13
+        - component: Keil::Device:STM32Cube HAL:GPIO@1.7.13
+        - component: Keil::Device:STM32Cube HAL:I2C@1.7.13
+        - component: Keil::Device:STM32Cube HAL:PWR@1.7.13
+        - component: Keil::Device:STM32Cube HAL:RCC@1.7.13
+        - component: Keil::Device:Startup@2.6.3
+    - license: Apache-2.0
+      packs:
+        - pack: ARM::CMSIS-Driver_STM32@1.5.0
+        - pack: ARM::CMSIS-RTX@5.9.1
+        - pack: ARM::CMSIS@6.4.0
+      components:
+        - component: ARM::CMSIS:CORE@6.4.0
+        - component: ARM::CMSIS:OS Tick:SysTick@1.0.5
+        - component: ARM::CMSIS:RTOS2:Keil RTX5&Source@5.9.1
+        - component: CMSIS Driver:I2C(API)
+        - component: CMSIS:OS Tick(API)
+        - component: CMSIS:RTOS2(API)
+        - component: Keil::CMSIS Driver:I2C@3.1.0

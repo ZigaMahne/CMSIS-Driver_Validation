@@ -17,7 +17,7 @@
  *
  * -----------------------------------------------------------------------------
  *
- * $Revision:   V1.0.0
+ * $Revision:   V1.1.0
  *
  * Project:     CMSIS-Driver Validation
  * Title:       Inter-Integrated Circuit (I2C) driver validation 
@@ -38,8 +38,34 @@
 // <i> Choose the Driver_I2C# instance to test.
 // <i> For example to test Driver_I2C0 select 0.
 #define DRV_I2C                         1
+// <q> Test master communication with the I2C Server
+// <i> Requires an addressed target running the validation server protocol.
+#define I2C_SERVER_EN                   0
+// <o> Server address <0x08-0x77>
+// <i> Unshifted 7-bit address. Match the server configuration.
+#define I2C_SERVER_ADDRESS              0x42U
+// <o> Unused address for address NACK <0x08-0x77>
+#define I2C_UNUSED_ADDRESS              0x43U
+// <o> Server bus speed <0=>Standard (100 kHz) <1=>Fast (400 kHz)
+#define I2C_SERVER_FAST                 0
+// <o> Operation timeout in milliseconds <10-5000>
+#define I2C_TIMEOUT_MS                  250U
 // <h> Tests
 // <i> Enable / disable tests.
+// <q> I2C_ServerIdentity
+#define I2C_SERVER_IDENTITY_EN          1
+// <q> I2C_MasterWrite
+#define I2C_MASTER_WRITE_EN             1
+// <q> I2C_MasterRead
+#define I2C_MASTER_READ_EN              1
+// <q> I2C_RepeatedStart
+#define I2C_REPEATED_START_EN           1
+// <q> I2C_AddressNack
+#define I2C_ADDRESS_NACK_EN             1
+// <q> I2C_ActiveAbort
+#define I2C_ACTIVE_ABORT_EN             1
+// <q> I2C_BusRecovery
+#define I2C_BUS_RECOVERY_EN             1
 // <q> I2C_GetCapabilities
 #define I2C_GETCAPABILITIES_EN          1
 // <q> I2C_Initialization

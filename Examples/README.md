@@ -8,6 +8,7 @@ The following examples for driver validation are available:
 |------------------------|-------------------|---------------------------------------------------|
 | Ethernet               | ST NUCLEO-H563ZI  | Ethernet loopback plug                            |
 | GPIO                   | ST B-U585I-IOT02A | ST STM32F429I-DISC1, 1kOhm resistor               |
+| I2C                    | ST B-U585I-IOT02A | STM32F429I-DISC1, some wires                      |
 | SPI                    | ST B-U585I-IOT02A | ST STM32F429I-DISC1, 10kOhm resistor, some wires  |
 | USART                  | ST B-U585I-IOT02A | ST STM32F429I-DISC1, some wires                   |
 | WiFi on-board EMW3080  | ST B-U585I-IOT02A | ST B-U585I-IOT02A, PC with MS Windows             |
@@ -26,6 +27,7 @@ Detailed example documentation for respective driver validation:
 
 - [Ethernet](./Ethernet/NUCLEO-H563ZI/README.md)  
 - [GPIO](./GPIO/B-U585I-IOT02A/README.md)  
+- [I2C](./I2C/B-U585I-IOT02A/README.md)  
 - [SPI](./SPI/B-U585I-IOT02A/README.md)  
 - [USART](./USART/B-U585I-IOT02A/README.md)  
 - [WiFi on-board EMW3080](./WiFi/EMW3080/B-U585I-IOT02A/README.md)  

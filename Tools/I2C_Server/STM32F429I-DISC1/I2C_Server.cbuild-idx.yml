@@ -1,0 +1,23 @@
+build-idx:
+  generated-by: csolution version 2.16.1+p1-g25e5e3af
+  target: STM32F429ZITx
+  description: CMSIS Driver Validation I2C Server for STM32F429I-DISC1
+  cdefault: ${CMSIS_COMPILER_ROOT}/cdefault.yml
+  csolution: I2C_Server.csolution.yml
+  cbuild-run: out/I2C_Server+STM32F429ZITx.cbuild-run.yml
+  tmpdir: tmp/STM32F429ZITx/default
+  cprojects:
+    - cproject: I2C_Server.cproject.yml
+      clayers:
+        - clayer: $Board-Layer$
+  cbuilds:
+    - cbuild: out/I2C_Server/STM32F429ZITx/Debug/I2C_Server.Debug+STM32F429ZITx.cbuild.yml
+      project: I2C_Server
+      configuration: .Debug+STM32F429ZITx
+      clayers:
+        - clayer: Board/STM32F429I-DISC1/Board.clayer.yml
+      messages:
+        info:
+          - I2C_Server.cbuild-pack.yml - file generated successfully
+          - I2C_Server+STM32F429ZITx.cbuild-run.yml - file generated successfully
+          - I2C_Server.Debug+STM32F429ZITx.cbuild.yml - file generated successfully
