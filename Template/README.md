@@ -18,7 +18,7 @@ To select a driver for testing, use the **Build Type** option in the **CMSIS_DV 
 - CAN
 - **Ethernet**
 - **GPIO**
-- I2C
+- **I2C**
 - MCI
 - **SPI**
 - **USART**
@@ -79,8 +79,8 @@ Follow these steps to run the validation tests:
 9. Build and Run the application
 
 For more details, see [**Setup**](https://arm-software.github.io/CMSIS-Driver_Validation/latest/setup.html) documentation section.
-
-> **Note:** validation of **SPI** and **USART** drivers requires **SPI_Server** or **USART_Server**.  
+ 
+> **Note:** validation of **I2C**, **SPI** and **USART** drivers requires **I2C_Server** or **SPI_Server** or **USART_Server**.  
 > **Note:** validation of **GPIO** driver requires **resistor between test pins**.  
 > **Note:** validation of **WiFi** driver requires **SockServer running on a Windows PC** connected to the same network as WiFi will connect to.
 

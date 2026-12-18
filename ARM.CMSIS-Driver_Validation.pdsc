@@ -10,6 +10,8 @@
   <releases>
     <release version="3.1.1-dev">
       Active Development ...
+      - Add I2C Master and Slave validation
+      - Add I2C Server application
       - Fix framework timing macros
       - Fix USART Server application buffer initialization
       - Fix WiFi Driver tests for SocketAccept in non-blocking mode
@@ -132,10 +134,10 @@
   </conditions>
 
   <components>
-    <component Cclass="CMSIS Driver Validation" Cgroup="Framework" Cversion="2.0.1" condition="CMSIS Core with RTOS and STDOUT">
+    <component Cclass="CMSIS Driver Validation" Cgroup="Framework" Cversion="2.1.0" condition="CMSIS Core with RTOS and STDOUT">
       <description>Test framework</description>
       <RTE_Components_h>
-        #define RTE_CMSIS_DV_PACK_VER   "3.1.0"
+        #define RTE_CMSIS_DV_PACK_VER   "3.1.1-dev"
       </RTE_Components_h>
       <files>
         <file category="doc"     name="Documentation/html/index.html" />
@@ -170,14 +172,15 @@
       </files>
     </component>
 
-    <component Cclass="CMSIS Driver Validation" Cgroup="I2C" Cversion="1.4.0" condition="CMSIS Driver Validation I2C">
+    <component Cclass="CMSIS Driver Validation" Cgroup="I2C" Cversion="2.0.0" condition="CMSIS Driver Validation I2C">
       <description>I2C driver validation</description>
       <RTE_Components_h>
         #define RTE_CMSIS_DV_I2C        /* Driver Validation I2C enabled */
       </RTE_Components_h>
       <files>
         <file category="doc"    name="Documentation/html/group__dv__i2c.html" />
-        <file category="header" name="Config/DV_I2C_Config.h" attr="config" version = "1.0.0"/>
+        <file category="header" name="Config/DV_I2C_Config.h" attr="config" version = "2.0.0"/>
+        <file category="header" name="Tools/I2C_Server/STM32F429I-DISC1/Include/I2C_Server_Protocol.h"/>
         <file category="source" name="Source/DV_I2C.c"/>
       </files>
     </component>
@@ -275,6 +278,21 @@
       </project>
     </example>
 
+    <example name="I2C Server" folder="Tools/I2C_Server/STM32F429I-DISC1" doc="README.md">
+      <description>I2C Master and Slave validation Server for STM32F429I-DISC1</description>
+      <board name="STM32F429I-DISC1" vendor="STMicroelectronics"/>
+      <project>
+        <environment name="csolution" load="I2C_Server.csolution.yml"/>
+      </project>
+    </example>
+
+    <example name="I2C Server" folder="Tools/I2C_Server/Template" doc="README.md">
+      <description>CMSIS-Driver Validation I2C Server application</description>
+      <project>
+        <environment name="csolution" load="I2C_Server.csolution.yml"/>
+      </project>
+    </example>
+
     <example name="SPI Server" folder="Tools/SPI_Server/STM32F429I-DISC1" doc="README.md">
       <description>CMSIS-Driver Validation SPI Server application for STM32F429I-DISC1 board</description>
       <board name="STM32F429I-DISC1" vendor="STMicroelectronics"/>
@@ -315,6 +333,14 @@
 
     <example name="Driver Validation" folder="Examples/GPIO/B-U585I-IOT02A" doc="README.md">
       <description>GPIO CMSIS-Driver Validation Example for B-U585I-IOT02A board</description>
+      <board name="B-U585I-IOT02A" vendor="STMicroelectronics"/>
+      <project>
+        <environment name="csolution" load="CMSIS_DV.csolution.yml"/>
+      </project>
+    </example>
+
+    <example name="Driver Validation" folder="Examples/I2C/B-U585I-IOT02A" doc="README.md">
+      <description>I2C Master and Slave CMSIS-Driver Validation Example for B-U585I-IOT02A</description>
       <board name="B-U585I-IOT02A" vendor="STMicroelectronics"/>
       <project>
         <environment name="csolution" load="CMSIS_DV.csolution.yml"/>

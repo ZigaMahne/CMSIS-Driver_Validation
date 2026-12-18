@@ -298,6 +298,35 @@ static TEST_CASE TC_List_I2C[] = {
   TCD ( I2C_BusClear,                   I2C_BUSCLEAR_EN                 ),
   TCD ( I2C_AbortTransfer,              I2C_ABORTTRANSFER_EN            ),
   TCD ( I2C_CheckInvalidInit,           I2C_CHECKINVALIDINIT_EN         ),
+#if defined(I2C_SERVER_EN) && (I2C_SERVER_EN != 0)
+  TCD ( I2C_ServerIdentity,             I2C_SERVER_IDENTITY_EN          ),
+  TCD ( I2C_MasterWrite,                I2C_MASTER_WRITE_EN             ),
+  TCD ( I2C_MasterRead,                 I2C_MASTER_READ_EN              ),
+  TCD ( I2C_RepeatedStart,              I2C_REPEATED_START_EN           ),
+  TCD ( I2C_AddressNack,                I2C_ADDRESS_NACK_EN             ),
+  TCD ( I2C_ActiveAbort,                I2C_ACTIVE_ABORT_EN             ),
+  TCD ( I2C_BusRecovery,                I2C_BUS_RECOVERY_EN             ),
+#endif
+#if defined(I2C_GETVERSION_EN)
+  TCD ( I2C_GetVersion,                 I2C_GETVERSION_EN               ),
+#endif
+#if defined(I2C_GETSTATUS_EN) && defined(I2C_SERVER_EN) && (I2C_SERVER_EN != 0)
+  TCD ( I2C_GetStatus,                  I2C_GETSTATUS_EN                ),
+#endif
+#if defined(I2C_CHECKINVALIDPARAMETER_EN)
+  TCD ( I2C_CheckInvalidParameter,      I2C_CHECKINVALIDPARAMETER_EN    ),
+#endif
+#if defined(I2C_MASTER_BUSY_EN) && defined(I2C_SERVER_EN) && (I2C_SERVER_EN != 0)
+  TCD ( I2C_MasterBusy,                 I2C_MASTER_BUSY_EN              ),
+#endif
+#if defined(I2C_SERVER_PROTOCOL_EN) && defined(I2C_SERVER_EN) && (I2C_SERVER_EN != 0)
+  TCD ( I2C_ServerProtocol,             I2C_SERVER_PROTOCOL_EN          ),
+#endif
+#if defined(I2C_SLAVE_TRANSMIT_EN) && defined(I2C_SERVER_EN) && (I2C_SERVER_EN != 0)
+  TCD ( I2C_SlaveTransmit,              I2C_SLAVE_TRANSMIT_EN           ),
+  TCD ( I2C_SlaveReceive,               I2C_SLAVE_RECEIVE_EN            ),
+  TCD ( I2C_RoleSwitch,                 I2C_ROLE_SWITCH_EN              ),
+#endif
 };
 #endif
 

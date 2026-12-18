@@ -38,7 +38,7 @@ The CMSIS-Driver Validation provides validation for the following interfaces:
   - \ref dv_usbh  "USB Host"   - Universal Serial Bus (USB) Host interface driver.
   - \ref dv_wifi  "WiFi"       - WiFi (Wireless Fidelity Interface) module/shield driver.
 
-\note Extensive testing using dedicated Server is available for **SPI**, **USART** and **WiFi** drivers.
+\note Extensive testing using dedicated Server is available for **I2C**, **SPI**, **USART** and **WiFi** drivers.
 
 This manual assumes that you are familiar with MDK.
 Refer to [**MDK Version 5 - Getting Started**](https://developer.arm.com/documentation/KGS1) for additional information.
@@ -99,7 +99,7 @@ For validation configuration of specific driver check respective driver document
 - [CAN](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__can__config.html)
 - [Ethernet](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__eth__config.html)
 - [GPIO](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__gpio__config.html)
-- [I2C](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__i2c__config.html)
+- \ref i2c_config "I2C"
 - [MCI](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__mci__config.html)
 - [SPI](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__spi__config.html)
 - [USART](https://arm-software.github.io/CMSIS-Driver_Validation/latest/group__usart__config.html)
@@ -116,10 +116,11 @@ connect the following pins on your target hardware together (refer to the hardwa
 - **USART**:    **RX** and **TX**
 - **SPI**:      **MOSI** and **MISO**
 
-For the interfaces that support testing with dedicated server: \ref dv_wifi "WiFi", \ref dv_spi "SPI" and \ref dv_usart "USART"
+For the interfaces that support testing with dedicated server: \ref dv_i2c "I2C", \ref dv_wifi "WiFi", \ref dv_spi "SPI" and \ref dv_usart "USART"
 connect the related hardware as required by the related server:
 
 - **USART**: **Tx**, **Rx**, **GND** and optionally CLK, CTS, RTS, DCD and RI lines as described in \ref usart_server
+- **I2C** uses SCL, SDA, DUT_READY, SERVER_SYNC and a common ground. See \ref i2c_server_wiring for the example setup instructions.
 - **SPI**:   **MOSI**, **MISO**, **SCLK**, **SS**, **GND** to the same lines on the \ref spi_server
 - **WiFi**:  WiFi module has to be in close proximity to the Access Point which is in the same network as the required \ref wifi_sock_setup
 
@@ -312,6 +313,7 @@ Each interface test module has specific requirements for the heap memory, defaul
 | :---------------------: | :--------------------------------: |
 | CAN                     | 128                                |
 | Ethernet                | 3028                               |
+| I2C              | No test-specific heap allocation (static transfer buffers) |
 | SPI                     | 12288                              |
 | USART                   | 8192                               |
 
@@ -352,7 +354,7 @@ providing a reference and comparison point for user validation projects.
 Follow these steps to use the validation examples:
 
 1. In the **CMSIS** extension, click **Create a New Solution**.
-2. Select the **Target Board** (**NUCLEO-H563ZI** for **Ethernet** example, **B-U585I-IOT02A** for **all other examples**).
+2. Select the **Target Board** from the table below.
 3. Under **Templates, Reference Applications, and Examples**, select desired **Driver Validation Example**.
 4. Choose **Solution Base Folder**, click **Create**.
 5. Setup the required hardware as described in the example's **README.md** file
@@ -366,6 +368,8 @@ Available examples:
 |------------------------|-------------------|---------------------------------------------------|
 | Ethernet               | ST NUCLEO-H563ZI  | Ethernet loopback plug                            |
 | GPIO                   | ST B-U585I-IOT02A | ST STM32F429I-DISC1, 1kOhm resistor               |
+| I2C             | ST B-U585I-IOT02A | STM32F429I-DISC1 I2C3 server, five jumper wires |
+| I2C             | ST NUCLEO-H563ZI  | STM32F429I-DISC1 I2C3 server, five jumper wires |
 | SPI                    | ST B-U585I-IOT02A | ST STM32F429I-DISC1, 10kOhm resistor, some wires  |
 | USART                  | ST B-U585I-IOT02A | ST STM32F429I-DISC1, some wires                   |
 | WiFi on-board EMW3080  | ST B-U585I-IOT02A | ST B-U585I-IOT02A, PC with MS Windows             |
